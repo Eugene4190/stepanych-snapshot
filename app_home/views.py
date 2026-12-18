@@ -117,6 +117,10 @@ def gsc_verify(request):
     return HttpResponse('google-site-verification: google836237fd6f72d14.html')
 
 
+def gsc_verify_new(request):
+    return HttpResponse('google-site-verification: google836237fd6f72d164.html')
+
+
 def yandex_verify(request):
     html = (
         '<html>\n'
