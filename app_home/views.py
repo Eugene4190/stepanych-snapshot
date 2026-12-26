@@ -304,6 +304,12 @@ def task_page(request, slug):
             'areaServed': {'@type': 'City', 'name': 'Барановичи'},
             'offers': {'@type': 'Offer', 'priceCurrency': 'BYN', 'price': str(offer_price), 'description': offer_desc},
         }, ensure_ascii=False))
+    task_index = next(i for i, t in enumerate(TASKS) if t['slug'] == slug)
+    related_tasks = [
+        {'slug': TASKS[(task_index + offset) % len(TASKS)]['slug'],
+         'crumb': TASKS[(task_index + offset) % len(TASKS)]['crumb']}
+        for offset in (-2, -1, 1, 2, 3)
+    ]
     return render(request, 'task.html', {
         'task': task,
         'crumbs': crumbs,
@@ -311,4 +317,5 @@ def task_page(request, slug):
         'social_text': task['social_text'],
         'nav_active': 'prochistka',
         'service_schema': schemas[0] if schemas else '',
+        'related_tasks': related_tasks,
     })

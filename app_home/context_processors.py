@@ -2,7 +2,7 @@ from django.conf import settings
 from django.core.cache import cache
 
 from .models import SiteSettings, Service, normalize_viber_link
-from .seo import REGIONS
+from .seo import REGIONS, TASKS
 
 
 def form_draft(request):
@@ -28,6 +28,7 @@ def site_logo(request):
     context['social_text'] = 'Здравствуйте! Пишу с сайта stepanych.by, нужен мастер'
     context['services_menu'] = Service.objects.filter(is_active=True)
     context['regions'] = REGIONS
+    context['task_pages'] = [{'slug': t['slug'], 'crumb': t['crumb']} for t in TASKS]
     context['disable_leads'] = settings_obj.disable_leads if settings_obj else False
     info_defs = [
         ('fa-file-contract', 'Официально', 'ИП, УНП 291568475'),

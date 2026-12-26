@@ -53,16 +53,46 @@
     </div>
 </section>
 
-<section class="section">
+<section class="section section--price-table">
     <div class="container">
         <div class="section__header">
             <h2 class="section__title">{{ task.symptoms_title }}</h2>
         </div>
+        {% if task.price_table %}
+        <div class="price-table-wrap">
+            <table class="price-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Услуга</th>
+                        <th scope="col">Метод</th>
+                        <th scope="col">Цена от</th>
+                        <th scope="col">Что входит</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in task.price_table %}
+                    <tr>
+                        <th scope="row" data-label="Услуга">{{ row.service }}</th>
+                        <td data-label="Метод">{{ row.method }}</td>
+                        <td data-label="Цена от" class="price-table__price"><strong>{{ row.price }}</strong></td>
+                        <td data-label="Что входит">{{ row.includes }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if task.price_table_note %}
+        <div class="content" style="margin: 24px auto 0; max-width: 900px;">
+            {% for p in task.price_table_note %}<p>{{ p }}</p>{% endfor %}
+        </div>
+        {% endif %}
+        {% else %}
         <ul class="task-grid">
             {% for s in task.symptoms %}
             <li><i class="fas fa-check"></i><span>{{ s }}</span></li>
             {% endfor %}
         </ul>
+        {% endif %}
     </div>
 </section>
 
@@ -142,6 +172,9 @@
                 <a class="service-card__link" href="/santekhnicheskie-raboty/">Что ещё делаю <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
+        <p style="text-align: center; margin-top: 28px; line-height: 2.2;">
+            {% for t in related_tasks %}<a href="/{{ t.slug }}/" class="geo-link">{{ t.crumb }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
+        </p>
     </div>
 </section>
 
