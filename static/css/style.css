@@ -708,17 +708,8 @@ ul {
 }
 
 @media (max-width: 967px) {
-    .services-grid:has(> :last-child:nth-child(3)) > :last-child {
-        grid-column: 1 / -1;
-        width: calc((100% - 20px) / 2);
-        margin-left: auto;
-        margin-right: auto;
-    }
-}
-
-@media (max-width: 480px) {
-    .services-grid:has(> :last-child:nth-child(3)) > :last-child {
-        width: 100%;
+    .services-grid:has(> :last-child:nth-child(3)) {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -898,6 +889,15 @@ ul {
     object-fit: cover;
     border-radius: 16px;
     box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 969px) {
+    .section:has(+ .section .about-preview) {
+        padding-bottom: 60px;
+    }
+    .section:has(+ .section .about-preview) + .section {
+        padding-top: 36px;
+    }
 }
 
 /* Feedback form */
