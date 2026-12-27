@@ -2339,3 +2339,36 @@ summary {
         color: var(--text);
     }
 }
+
+/* Compact spacing for the short branded 404 page. Keep the global page rhythm unchanged. */
+.hero--404 {
+    padding: 56px 0 44px;
+}
+
+.section--404 {
+    padding: 24px 0 32px;
+}
+
+.section--404 .section__header {
+    margin-bottom: 16px;
+}
+
+.section-links--404 {
+    max-width: 960px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+@media (max-width: 699px) {
+    .hero--404 {
+        padding: 40px 0 32px;
+    }
+
+    .section--404 {
+        padding: 20px 0 24px;
+    }
+
+    .section--404 .section__header {
+        margin-bottom: 12px;
+    }
+}
