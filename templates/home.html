@@ -66,8 +66,8 @@
                 <a href="/santekhnicheskie-raboty/" class="service-card__link">Подробнее <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
-        <p style="text-align: center; margin-top: 32px; color: var(--text-light);"><strong>Не знаете, к какой сфере относится ваша проблема?</strong> Позвоните — разберусь вместе с вами и назову цену.</p>
-        <div class="content" style="margin: 24px auto 0; max-width: 800px;">
+        <p class="section-note" style="color: var(--text-light);"><strong>Не знаете, к какой сфере относится ваша проблема?</strong> Позвоните — разберусь вместе с вами и назову цену.</p>
+        <div class="content content--narrow">
             <h3>Работаете напрямую с мастером, без колл-центра</h3>
             <p>По телефону отвечает сам исполнитель, который и приедет на адрес — без диспетчеров, посредников и лишних комиссий. Мастер сразу уточняет задачу, берёт нужное оборудование и называет реальный ориентир по цене до выезда. Окончательная стоимость определяется после осмотра, до начала работ.</p>
         </div>
@@ -80,7 +80,7 @@
             <h2 class="section__title">Частые ситуации и цены</h2>
             <p class="section__subtitle">Отдельные случаи с понятным описанием работ и ориентирами по стоимости.</p>
         </div>
-        <p style="text-align: center; line-height: 2.2;">
+        <p class="link-cloud">
             {% for t in task_pages %}<a href="/{{ t.slug }}/" class="geo-link">{{ t.crumb }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
         </p>
     </div>
@@ -146,8 +146,8 @@
             <h2 class="section__title">География выездов</h2>
             <p class="section__subtitle">Выезд: {{ travel_policy }}.</p>
         </div>
-        <p style="text-align: center; line-height: 2;"><strong>Барановичи</strong> · {% for r in regions %}<a href="/santehnik/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
-        <p style="text-align: center; margin-top: 16px; color: var(--text-light);">Нет вашего населённого пункта в списке — позвоните, и я обсужу выезд индивидуально, стоимость зависит от расстояния.</p>
+        <p class="link-cloud"><strong>Барановичи</strong> · {% for r in regions %}<a href="/santehnik/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
+        <p class="section-note" style="color: var(--text-light);">Нет вашего населённого пункта в списке — позвоните, и я обсужу выезд индивидуально, стоимость зависит от расстояния.</p>
     </div>
 </section>
 {% endblock %}
