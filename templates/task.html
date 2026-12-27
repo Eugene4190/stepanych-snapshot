@@ -166,12 +166,12 @@
                 <a class="service-card__link" href="/gidrodinamicheskaya-prochistka/">Как это работает <i class="fas fa-arrow-right"></i></a>
             </div>
             <div class="service-card">
-                <h3 class="service-card__title"><i class="fas fa-wrench"></i>Сантехработы</h3>
+                <h3 class="service-card__title"><i class="fas fa-wrench"></i>Сантехнические работы</h3>
                 <p class="service-card__text">Смесители, сифоны, унитазы, стояки и подводка воды.</p>
                 <a class="service-card__link" href="/santekhnicheskie-raboty/">Что ещё делаю <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
-        <p style="text-align: center; margin-top: 28px; line-height: 2.2;">
+        <p class="section-links">
             {% for t in related_tasks %}<a href="/{{ t.slug }}/" class="geo-link">{{ t.crumb }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
         </p>
     </div>
