@@ -21,7 +21,7 @@ SITE_PHONE_DISPLAY = os.getenv('SITE_PHONE_DISPLAY', '+375 (29) 204-49-63')
 METRICA_ID = os.getenv('METRICA_ID', '114024474')
 GA_ID = os.getenv('GA_ID', 'G-X4BGEXF0R2')
 # Обновляйте при изменении контента, а не при каждом запросе sitemap.xml.
-SITEMAP_LASTMOD = os.getenv('SITEMAP_LASTMOD', '2026-12-26')
+SITEMAP_LASTMOD = os.getenv('SITEMAP_LASTMOD', '2026-12-27')
 
 if not DEBUG and not SECRET_KEY:
     raise RuntimeError(
