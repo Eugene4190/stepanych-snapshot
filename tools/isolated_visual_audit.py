@@ -76,9 +76,11 @@ def main():
                 page_errors.clear()
                 failed_requests.clear()
                 try:
-                    response = page.goto(url, wait_until="networkidle", timeout=35000)
+                    response = page.goto(url, wait_until="domcontentloaded", timeout=20000)
                     row["status"] = response.status if response else None
-                    page.wait_for_timeout(250)
+                    page.wait_for_timeout(500)
+                    page.evaluate("""() => { document.querySelectorAll('img[loading=\"lazy\"]').forEach(img => { img.loading = 'eager'; }); }""")
+                    page.wait_for_timeout(500)
                     row.update(page.evaluate("""() => {
                       const meta = (name) => document.querySelector('meta[name="' + name + '"]')?.content || '';
                       const canonical = document.querySelector('link[rel="canonical"]')?.href || '';
@@ -93,7 +95,7 @@ def main():
                         viewport: meta('viewport'),
                         horizontal_overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
                         images_total: imgs.length,
-                        images_broken: imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.currentSrc || i.src).slice(0, 30),
+                        images_broken: imgs.filter(i => i.complete && i.naturalWidth === 0).map(i => i.currentSrc || i.src).slice(0, 30),
                         forms: document.forms.length,
                         internal_links: links.filter(a => {
                           try { return new URL(a.href).origin === location.origin; } catch(e) { return false; }
