@@ -75,7 +75,7 @@
                 <a href="/santekhnicheskie-raboty/" class="service-card__link">Подробнее <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
-        <p style="text-align: center; margin-top: 32px; color: var(--text-light);"><strong>Не знаете, к какой сфере относится ваша проблема?</strong> Позвоните — разберусь вместе с вами и назову цену.</p>
+        <p class="section-note"><strong>Не знаете, к какой сфере относится ваша проблема?</strong> Позвоните — разберусь вместе с вами и назову цену.</p>
     </div>
 </section>
 
@@ -151,8 +151,8 @@
             <h2 class="section__title">География выездов</h2>
             <p class="section__subtitle">Выезд: {{ travel_policy }}.</p>
         </div>
-        <p style="text-align: center; line-height: 2;"><strong>Барановичи</strong> · {% for r in regions %}<a href="/santehnik/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
-        <p style="text-align: center; margin-top: 16px; color: var(--text-light);">Нет вашего населённого пункта в списке — позвоните, и я обсужу выезд индивидуально, стоимость зависит от расстояния.</p>
+        <p class="section-links"><strong>Барановичи</strong> · {% for r in regions %}<a href="/santehnik/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
+        <p class="section-note section-note--compact">Нет вашего населённого пункта в списке — позвоните, и я обсужу выезд индивидуально, стоимость зависит от расстояния.</p>
     </div>
 </section>
 {% endblock %}
