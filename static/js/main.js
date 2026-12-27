@@ -91,15 +91,46 @@ const loadAnalytics = () => {
 loadAnalytics();
 
 const cookieBanner = document.getElementById('cookieBanner');
+
+const syncCookieFooterSpace = () => {
+    if (!cookieBanner) return;
+
+    const isVisible = !cookieBanner.hidden
+        && !cookieBanner.classList.contains('cookie-banner--under-keyboard');
+
+    if (!isVisible) {
+        document.documentElement.style.setProperty('--cookie-footer-space', '0px');
+        return;
+    }
+
+    const bannerHeight = cookieBanner.getBoundingClientRect().height;
+    const bottom = Number.parseFloat(window.getComputedStyle(cookieBanner).bottom) || 0;
+    const gap = 16;
+    const footerBottomPadding = 24;
+    const requiredSpace = Math.max(0, Math.ceil(bannerHeight + bottom + gap - footerBottomPadding));
+
+    document.documentElement.style.setProperty('--cookie-footer-space', `${requiredSpace}px`);
+};
+
 const noticeShown = sessionStorage.getItem(noticeKey);
 
 if (cookieBanner && !noticeShown) {
     cookieBanner.hidden = false;
 }
 
+syncCookieFooterSpace();
+
+if (cookieBanner && 'ResizeObserver' in window) {
+    const cookieBannerObserver = new window.ResizeObserver(syncCookieFooterSpace);
+    cookieBannerObserver.observe(cookieBanner);
+}
+
 const hideCookieBanner = () => {
     sessionStorage.setItem(noticeKey, 'seen');
-    if (cookieBanner) cookieBanner.hidden = true;
+    if (cookieBanner) {
+        cookieBanner.hidden = true;
+        syncCookieFooterSpace();
+    }
 };
 
 // Плашка закрывается только кнопкой «Понятно». Клики сквозь неё проходят
@@ -122,6 +153,7 @@ const syncKeyboard = () => {
     const keyboardOpen = fieldFocused && (baseHeight - h) > 120;
     if (cookieBanner) cookieBanner.classList.toggle('cookie-banner--under-keyboard', keyboardOpen);
     if (stickyContacts) stickyContacts.classList.toggle('sticky-contacts--under-keyboard', keyboardOpen);
+    syncCookieFooterSpace();
 };
 
 document.addEventListener('focusin', (e) => {
