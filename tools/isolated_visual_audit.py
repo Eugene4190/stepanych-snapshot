@@ -118,8 +118,35 @@ def main():
                             except Exception as exc:
                                 broken_internal.append({"source": url, "target": href, "error": str(exc)})
 
-                    if path in ("/", "/prochistka-kanalizatsii/", "/gidrodinamicheskaya-prochistka/",
-                                "/santehnik/", "/santehnik/baranovichi/") or (path.count("/") == 2 and path.endswith("/")):
+                    if path in (
+                        "/", "/prochistka-kanalizatsii/", "/santekhnicheskie-raboty/",
+                        "/gidrodinamicheskaya-prochistka/", "/santehnik/", "/o-nas/",
+                        "/kontakty/", "/politika-konfidencialnosti/", "/zasor-v-kvartire/",
+                        "/zabit-unitaz/", "/zasor-v-rakovine-na-kuhne/", "/zasor-v-vannoj-i-dushe/",
+                        "/stoyak-kanalizatsii-mkd/", "/kanalizatsiya-v-chastnom-dome/",
+                        "/avarijnaya-prochistka-kruglosutochno/", "/tseny-na-prochistku-kanalizatsii/",
+                        "/kak-prochistit-zasor-samomu/", "/prochistka-kanalizatsii-dlya-kafe-i-restoranov/",
+                        "/obsluzhivanie-kanalizatsii-po-dogovoru/",
+                        "/prochistka-kanalizatsii/baranovichskiy-rayon/",
+                        "/santekhnicheskie-raboty/baranovichskiy-rayon/",
+                        "/gidrodinamicheskaya-prochistka/baranovichskiy-rayon/",
+                    ):
+                        page.evaluate("""async () => {
+                          for (const img of [...document.images]) {
+                            img.loading = 'eager';
+                            img.scrollIntoView({block: 'center'});
+                            if (!img.complete) {
+                              await Promise.race([
+                                new Promise(resolve => {
+                                  img.addEventListener('load', resolve, {once: true});
+                                  img.addEventListener('error', resolve, {once: true});
+                                }),
+                                new Promise(resolve => setTimeout(resolve, 2000))
+                              ]);
+                            }
+                          }
+                          window.scrollTo(0, 0);
+                        }""")
                         shot = OUT / f"{device}-{index:03d}.png"
                         page.screenshot(path=str(shot), full_page=True)
                         screenshots.append(str(shot))
