@@ -53,7 +53,7 @@
     </div>
 </section>
 
-<section class="section section--price-table">
+<section class="section{% if task.slug == 'tseny-na-prochistku-kanalizatsii' %} section--price-table{% endif %}">
     <div class="container">
         <div class="section__header">
             <h2 class="section__title">{{ task.symptoms_title }}</h2>

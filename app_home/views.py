@@ -12,7 +12,7 @@ import json
 import logging
 import time
 
-from .seo import REGIONS, FAQ_HOME, FAQ_PROCHISTKA, FAQ_SANTEHNIKA, FAQ_GIDRODINAMIKA, FAQ_REGIONS, REGION_SERVICE_META, TASKS
+from .seo import REGIONS, FAQ_HOME, FAQ_PROCHISTKA, FAQ_SANTEHNIKA, FAQ_GIDRODINAMIKA, FAQ_REGIONS, REGION_SERVICE_META, TASKS, RELATED_TASKS, EXTRA_LINK_CRUMBS
 import requests
 
 logger = logging.getLogger(__name__)
@@ -57,7 +57,7 @@ def error_500(request):
 
 
 def gidrodinamika(request):
-    crumbs = [{'url': '/gidrodinamicheskaya-prochistka/', 'name': 'Гидродинамическая прочистка канализации'}]
+    crumbs = [{'url': '/gidrodinamicheskaya-prochistka/', 'name': 'Гидродинамическая прочистка'}]
     return render(request, 'gidrodinamika.html', {'faq': FAQ_GIDRODINAMIKA, 'crumbs': crumbs, 'social_text': 'Здравствуйте! Интересует гидродинамическая прочистка канализации', 'nav_active': 'gidrodinamika'})
 
 
@@ -304,11 +304,12 @@ def task_page(request, slug):
             'areaServed': {'@type': 'City', 'name': 'Барановичи'},
             'offers': {'@type': 'Offer', 'priceCurrency': 'BYN', 'price': str(offer_price), 'description': offer_desc},
         }, ensure_ascii=False))
-    task_index = next(i for i, t in enumerate(TASKS) if t['slug'] == slug)
+    crumb_by_slug = {t['slug']: t['crumb'] for t in TASKS}
+    crumb_by_slug.update(EXTRA_LINK_CRUMBS)
     related_tasks = [
-        {'slug': TASKS[(task_index + offset) % len(TASKS)]['slug'],
-         'crumb': TASKS[(task_index + offset) % len(TASKS)]['crumb']}
-        for offset in (-2, -1, 1, 2, 3)
+        {'slug': s, 'crumb': crumb_by_slug[s]}
+        for s in RELATED_TASKS.get(slug, [])
+        if s != slug
     ]
     return render(request, 'task.html', {
         'task': task,

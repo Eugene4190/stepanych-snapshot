@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
 {% load social %}
 
-{% block title %}Услуги сантехника в Барановичах — вызов сантехника на дом{% endblock %}
-{% block meta_description %}Сантехнические работы в Барановичах: смесители, сифоны, унитазы, стояки, водопровод и отопление. Вызов сантехника на дом без выходных, цена до начала работ. Звоните: {{ site_phone_display }}.{% endblock %}
+{% block title %}Услуги сантехника в Барановичах — вызов на дом{% endblock %}
+{% block meta_description %}Сантехнические работы в Барановичах: смесители, сифоны, унитазы, стояки, отопление. Вызов сантехника на дом, цена до начала работ. {{ site_phone_display }}.{% endblock %}
 {% block og_title %}Сантехник в Барановичах — услуги сантехника, вызов на дом без выходных{% endblock %}
 {% block og_description %}Смесители, сифоны, унитазы, стояки, отопление, водопровод в Барановичах. Цена до начала работ.{% endblock %}
 {% block og_image %}{{ request.scheme }}://{{ request.get_host }}/static/img/square-santehnika.png{% endblock %}
@@ -20,7 +20,7 @@
 <section class="hero">
     <div class="container hero__container">
         <div class="hero__content">
-            <h1 class="hero__title">Услуги сантехника <span class="hero__accent">в Барановичах</span> —<br>вызов сантехника на дом</h1>
+            <h1 class="hero__title">Услуги сантехника <span class="hero__accent">в Барановичах</span> —<br> вызов на дом</h1>
             <p class="hero__subtitle">Проблемы с сантехникой всегда приходятся на неожиданное время: закапал смеситель, не уходит вода, потёк унитаз. Сантехник в Барановичах приезжает к вам напрямую, без диспетчерской: перезвоню, назову стоимость до начала работ и приду в согласованное время.</p>
             <div class="hero__buttons">
                 <a href="tel:{{ site_phone }}" class="btn btn--primary"><i class="fas fa-phone"></i> Позвонить мастеру</a>
