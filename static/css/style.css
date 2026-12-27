@@ -730,6 +730,7 @@ ul {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     flex-direction: column;
+    height: 100%;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -780,6 +781,7 @@ ul {
 .service-card__price {
     font-weight: 700;
     color: var(--primary);
+    margin-top: auto;
     margin-bottom: 20px;
     font-size: 24px;
 }
@@ -798,6 +800,18 @@ ul {
 
 .service-card__link:hover {
     gap: 14px;
+}
+
+@media (min-width: 968px) and (max-width: 1199px) {
+    .service-card {
+        padding: 22px 16px;
+    }
+    .service-card__title {
+        font-size: 21px;
+    }
+    .service-card__link {
+        font-size: 15px;
+    }
 }
 
 .check-list {
@@ -875,6 +889,7 @@ ul {
     height: 100%;
     width: auto;
     max-width: 100%;
+    object-fit: cover;
     border-radius: 16px;
     box-shadow: var(--shadow-lg);
 }
@@ -1497,8 +1512,7 @@ details[open] .faq__q:after {
 
 @media (max-width: 1199px) {
     .contact-phone {
-        white-space: normal;
-        font-size: 16px;
+        font-size: clamp(14px, 1.5vw, 16px);
     }
 }
 
