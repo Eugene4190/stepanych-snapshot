@@ -424,7 +424,7 @@ ul {
 
 /* Sections */
 .section {
-    padding: 80px 0;
+    padding: 48px 0;
 }
 
 .section--light {
@@ -776,11 +776,23 @@ ul {
 }
 
 .service-card__price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
     font-weight: 700;
     color: var(--primary);
     margin-top: auto;
-    margin-bottom: 20px;
-    font-size: 24px;
+    margin-bottom: 16px;
+    font-size: 28px;
+    line-height: 1.05;
+}
+
+.service-card__price small {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--text-light);
 }
 
 .service-card__link {
@@ -889,15 +901,6 @@ ul {
     object-fit: cover;
     border-radius: 16px;
     box-shadow: var(--shadow-lg);
-}
-
-@media (min-width: 969px) {
-    .section:has(+ .section .about-preview) {
-        padding-bottom: 60px;
-    }
-    .section:has(+ .section .about-preview) + .section {
-        padding-top: 36px;
-    }
 }
 
 /* Feedback form */
@@ -1357,7 +1360,7 @@ ul {
         grid-template-columns: 1fr;
     }
     .section {
-        padding: 40px 0;
+        padding: 32px 0;
     }
     .section__title {
         font-size: 28px;
@@ -1998,6 +2001,18 @@ summary {
     margin: 32px auto 0;
     text-align: center;
 }
+
+.price-table-notes {
+    max-width: 800px;
+    margin: 24px auto 0;
+    text-align: center;
+}
+
+.price-table-notes p {
+    max-width: 800px;
+    margin-inline: auto;
+    text-align: center;
+}
 .services-grid--3 {
     grid-template-columns: repeat(3, 1fr);
 }
@@ -2161,7 +2176,7 @@ summary {
     }
 }
 
-/* Таблица цен: 4 колонки на широких экранах, карточки на мобильных */
+/* Таблица цен: две колонки на широких экранах, карточки на мобильных */
 .price-table-wrap {
     max-width: 100%;
     overflow-x: auto;
@@ -2169,7 +2184,8 @@ summary {
 
 .price-table {
     width: 100%;
-    min-width: 680px;
+    min-width: 560px;
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 14px;
     line-height: 1.5;
@@ -2192,6 +2208,19 @@ summary {
 .price-table tbody th {
     color: var(--text);
     font-weight: 600;
+}
+
+.price-table__service {
+    display: block;
+}
+
+.price-table__caption {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.35;
 }
 
 .price-table tbody td {
