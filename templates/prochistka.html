@@ -66,7 +66,7 @@
                 <p><strong>Минимум 100 руб</strong> за работу. Регулярное обслуживание — по отдельным условиям. Выезд: {{ travel_policy }}.</p>
             </div>
         </div>
-        <div class="content content--centered" style="margin: 32px auto 0; max-width: 800px;">
+        <div class="content content--centered section-copy">
             <h3>Что может повлиять на стоимость</h3>
             <ul>
                 <li>Разбор мебели и вскрытие коробов, чтобы добраться до трубы</li>
@@ -127,7 +127,7 @@
             <h2 class="section__title">Частые случаи и цены</h2>
             <p class="section__subtitle">Подробнее о каждом случае, методе работы и ориентирах по стоимости.</p>
         </div>
-        <p style="text-align: center; line-height: 2.2;">
+        <p class="section-links">
             {% for t in task_pages %}<a href="/{{ t.slug }}/" class="geo-link">{{ t.crumb }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
         </p>
     </div>
@@ -159,8 +159,8 @@
         <div class="section__header">
             <h2 class="section__title">География выездов</h2>
         </div>
-        <p style="text-align: center; line-height: 2;"><strong>Барановичи</strong> · {% for r in regions %}<a href="/prochistka-kanalizatsii/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
-        <p style="text-align: center; margin-top: 16px; color: var(--text-light);">Нет вашего населённого пункта в списке — позвоните, и я обсужу выезд индивидуально, стоимость зависит от расстояния.</p>
+        <p class="section-links"><strong>Барановичи</strong> · {% for r in regions %}<a href="/prochistka-kanalizatsii/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
+        <p class="section-note section-note--compact">Нет вашего населённого пункта в списке — позвоните, и я обсужу выезд индивидуально, стоимость зависит от расстояния.</p>
     </div>
 </section>
 {% endblock %}
