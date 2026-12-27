@@ -42,7 +42,8 @@ jobs:
       - name: Django checks and isolated database setup
         run: |
           python manage.py check
-          python manage.py migrate --run-syncdb --noinput
+          python manage.py makemigrations app_home --noinput
+          python manage.py migrate --noinput
 
       - name: Start isolated Django server
         run: |
