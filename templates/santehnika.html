@@ -87,7 +87,7 @@
                 <p class="service-card__text">Монтаж и замена труб водоснабжения, подключение и замена сантехники.</p>
             </div>
         </div>
-        <p style="text-align: center; margin-top: 32px; color: var(--text-light);">Сантехнические работы в Барановичах выполняю и по другим задачам: список не полный, всё индивидуально. Пришлите фото задачи в <a href="{{ site_viber }}">Viber</a> / <a href="{{ site_telegram|social_href:social_text }}">Telegram</a>: так точнее назову цену и время.</p>
+        <p class="section-note">Сантехнические работы в Барановичах выполняю и по другим задачам: список не полный, всё индивидуально. Пришлите фото задачи в <a href="{{ site_viber }}">Viber</a> / <a href="{{ site_telegram|social_href:social_text }}">Telegram</a>: так точнее назову цену и время.</p>
     </div>
 </section>
 
@@ -145,8 +145,8 @@
         <div class="section__header">
             <h2 class="section__title">География выездов</h2>
         </div>
-        <p style="text-align: center; line-height: 2;"><strong>Барановичи</strong> · {% for r in regions %}<a href="/santekhnicheskie-raboty/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
-        <p style="text-align: center; margin-top: 16px; color: var(--text-light);">Выезд: {{ travel_policy }}. Нет вашего населённого пункта в списке — позвоните, и я обсужу индивидуально.</p>
+        <p class="section-links"><strong>Барановичи</strong> · {% for r in regions %}<a href="/santekhnicheskie-raboty/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
+        <p class="section-note section-note--compact">Выезд: {{ travel_policy }}. Нет вашего населённого пункта в списке — позвоните, и я обсужу индивидуально.</p>
     </div>
 </section>
 {% endblock %}
