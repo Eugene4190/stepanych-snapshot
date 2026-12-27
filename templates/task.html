@@ -82,7 +82,7 @@
             </table>
         </div>
         {% if task.price_table_note %}
-        <div class="content" style="margin: 24px auto 0; max-width: 900px;">
+        <div class="content content--wide">
             {% for p in task.price_table_note %}<p>{{ p }}</p>{% endfor %}
         </div>
         {% endif %}
@@ -172,7 +172,7 @@
                 <a class="service-card__link" href="/santekhnicheskie-raboty/">Что ещё делаю <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
-        <p style="text-align: center; margin-top: 28px; line-height: 2.2;">
+        <p class="link-cloud link-cloud--spaced">
             {% for t in related_tasks %}<a href="/{{ t.slug }}/" class="geo-link">{{ t.crumb }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
         </p>
     </div>
