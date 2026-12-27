@@ -87,8 +87,8 @@
                 <p class="service-card__text">Монтаж и замена труб водоснабжения, подключение и замена сантехники.</p>
             </div>
         </div>
-        <p style="text-align: center; margin-top: 32px; color: var(--text-light);">Сантехнические работы в Барановичах выполняю и по другим задачам: список не полный, всё индивидуально. Пришлите фото задачи в <a href="{{ site_viber }}">Viber</a> / <a href="{{ site_telegram|social_href:social_text }}">Telegram</a>: так точнее назову цену и время.</p>
-        <div class="content" style="margin: 24px auto 0; max-width: 800px;">
+        <p class="section-note" style="color: var(--text-light);">Сантехнические работы в Барановичах выполняю и по другим задачам: список не полный, всё индивидуально. Пришлите фото задачи в <a href="{{ site_viber }}">Viber</a> / <a href="{{ site_telegram|social_href:social_text }}">Telegram</a>: так точнее назову цену и время.</p>
+        <div class="content content--narrow">
             <h3>Работаете напрямую с мастером, без колл-центра</h3>
             <p>По телефону отвечает сам исполнитель, который и приедет на адрес — без диспетчеров, посредников и лишних комиссий. Мастер сразу уточняет задачу, берёт нужное оборудование и называет реальный ориентир по цене до выезда. Окончательная стоимость определяется после осмотра, до начала работ.</p>
         </div>
@@ -149,8 +149,8 @@
         <div class="section__header">
             <h2 class="section__title">География выездов</h2>
         </div>
-        <p style="text-align: center; line-height: 2;"><strong>Барановичи</strong> · {% for r in regions %}<a href="/santekhnicheskie-raboty/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
-        <p style="text-align: center; margin-top: 16px; color: var(--text-light);">Выезд: {{ travel_policy }}. Нет вашего населённого пункта в списке — позвоните, и я обсужу индивидуально.</p>
+        <p class="link-cloud"><strong>Барановичи</strong> · {% for r in regions %}<a href="/santekhnicheskie-raboty/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
+        <p class="section-note" style="color: var(--text-light);">Выезд: {{ travel_policy }}. Нет вашего населённого пункта в списке — позвоните, и я обсужу индивидуально.</p>
     </div>
 </section>
 {% endblock %}
