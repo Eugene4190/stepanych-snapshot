@@ -63,7 +63,7 @@
                 <a href="/gidrodinamicheskaya-prochistka/{{ region.slug }}/" class="service-card__link">Подробнее о гидродинамике <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
-        <p style="text-align: center; margin-top: 32px; color: var(--text-light);"><strong>Не знаете, к какой сфере относится ваша проблема?</strong> Позвоните — разберусь вместе с вами и назову цену.</p>
+        <p class="section-note"><strong>Не знаете, к какой сфере относится ваша проблема?</strong> Позвоните — разберусь вместе с вами и назову цену.</p>
     </div>
 </section>
 
@@ -95,8 +95,8 @@
         <div class="section__header">
             <h2 class="section__title">География выездов</h2>
         </div>
-        <p style="text-align: center; line-height: 2;"><a href="/" class="geo-link">Барановичи</a> · {% for r in regions %}{% if r.slug == region.slug %}<strong>{{ r.name }}</strong>{% else %}<a href="/santehnik/{{ r.slug }}/" class="geo-link">{{ r.name }}</a>{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %} · <a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
-        <p style="text-align: center; margin-top: 16px; color: var(--text-light);">Выезд — по расстоянию, стоимость называю заранее. Нет вашего населённого пункта в списке — позвоните, и я обсужу индивидуально.</p>
+        <p class="section-links"><a href="/" class="geo-link">Барановичи</a> · {% for r in regions %}{% if r.slug == region.slug %}<strong>{{ r.name }}</strong>{% else %}<a href="/santehnik/{{ r.slug }}/" class="geo-link">{{ r.name }}</a>{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %} · <a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
+        <p class="section-note section-note--compact">Выезд — по расстоянию, стоимость называю заранее. Нет вашего населённого пункта в списке — позвоните, и я обсужу индивидуально.</p>
     </div>
 </section>
 {% endblock %}
