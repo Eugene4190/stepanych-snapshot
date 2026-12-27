@@ -2213,6 +2213,17 @@ summary {
     }
 }
 
+/* Пока cookie-плашка видима, оставляем внизу подвала место под её фактическую высоту. */
+body:has(.cookie-banner:not([hidden])) .footer {
+    padding-bottom: var(--cookie-footer-space, 0px);
+}
+
+@media (max-width: 1199px) {
+    body:has(.cookie-banner:not([hidden])) .footer {
+        padding-bottom: max(76px, var(--cookie-footer-space, 0px));
+    }
+}
+
 /* Таблица цен: две колонки на широких экранах, карточки на мобильных */
 .price-table-wrap {
     max-width: 100%;
