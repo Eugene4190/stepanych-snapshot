@@ -17,7 +17,7 @@
 <section class="hero">
     <div class="container hero__container">
         <div class="hero__content">
-            <h1 class="hero__title">{{ task.h1 }} — <span class="hero__accent">{{ task.h1_accent }}</span></h1>
+            <h1 class="hero__title{% if task.slug == 'zasor-v-kvartire' %} hero__title--long{% endif %}">{{ task.h1 }} — <span class="hero__accent">{{ task.h1_accent }}</span></h1>
             <p class="hero__subtitle">{{ task.lead }}</p>
             <div class="hero__buttons">
                 <a href="tel:{{ site_phone }}" class="btn btn--primary"><i class="fas fa-phone"></i> Позвонить мастеру</a>
