@@ -109,7 +109,7 @@
             </div>
         </div>
         <p class="compare-note">Повороты и колена — предел гидродинамики: форсунка на изгибе упирается в стенку, поэтому там надёжнее электромеханическая спираль. Не знаете, какой способ ваш? Опишите линию по телефону или пришлите фото в Viber / Telegram — подскажу, какой способ подойдёт.</p>
-        <div class="content" style="margin: 24px auto 0; max-width: 800px;">
+        <div class="content section-copy">
             <h3>Какой метод выбрать</h3>
             <p>Для квартир и локальных засоров внутри дома обычно подходит электромеханическая прочистка — от 100 руб. Гидродинамическая промывка под давлением — от 15 руб./м, минимальный заказ 300 руб. — лучше работает по доступным прямым участкам: наружные сети, ливнёвка и жировые отложения в кафе или на производстве.</p>
         </div>
@@ -142,8 +142,8 @@
         <div class="section__header">
             <h2 class="section__title">География выездов</h2>
         </div>
-        <p style="text-align: center; line-height: 2;"><strong>Барановичи</strong> · {% for r in regions %}<a href="/gidrodinamicheskaya-prochistka/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
-        <p style="text-align: center; margin-top: 16px; color: var(--text-light);">Выезд: {{ travel_policy }}. Нет вашего населённого пункта в списке — позвоните, и я обсужу индивидуально.</p>
+        <p class="section-links"><strong>Барановичи</strong> · {% for r in regions %}<a href="/gidrodinamicheskaya-prochistka/{{ r.slug }}/" class="geo-link">{{ r.name }}</a> · {% endfor %}<a href="/santehnik/" class="geo-link">все регионы выездов</a></p>
+        <p class="section-note section-note--compact">Выезд: {{ travel_policy }}. Нет вашего населённого пункта в списке — позвоните, и я обсужу индивидуально.</p>
     </div>
 </section>
 {% endblock %}
