@@ -203,7 +203,7 @@ ul {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 1000;
+    z-index: 1100;
     pointer-events: none;
     visibility: hidden;
 }
@@ -487,6 +487,12 @@ ul {
     background: var(--highlight);
     opacity: 0.6;
     pointer-events: none;
+}
+
+@media (max-width: 1200px) {
+    .hero::after {
+        display: none;
+    }
 }
 
 .hero__container {
@@ -1143,6 +1149,10 @@ ul {
     font-weight: 700;
     margin: 32px 0 16px;
     line-height: 1.2;
+}
+
+.content > h2:first-child {
+    margin-top: 0;
 }
 
 .content h3 {
@@ -1871,6 +1881,12 @@ p a {
     }
 }
 
+@media (max-width: 1079px) {
+    body:has(.cookie-banner:not([hidden])) .scroll-top {
+        display: none;
+    }
+}
+
 body {
     -webkit-tap-highlight-color: transparent;
 }
@@ -2026,7 +2042,7 @@ summary {
     left: 16px;
     right: 16px;
     bottom: 16px;
-    z-index: 1200;
+    z-index: 950;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2061,6 +2077,11 @@ summary {
     pointer-events: auto;
 }
 
+.cookie-banner p a {
+    display: inline;
+    padding: 0;
+}
+
 .cookie-banner__actions {
     display: flex;
     flex: 0 0 auto;
@@ -2080,6 +2101,23 @@ summary {
     .cookie-banner__actions .btn {
         flex: 1 1 0;
         text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .cookie-banner {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    .cookie-banner p {
+        font-size: 13px;
+        line-height: 1.45;
+    }
+    .cookie-banner__actions {
+        gap: 8px;
+    }
+    .cookie-banner__actions .btn {
+        padding: 8px 14px;
     }
 }
 
@@ -2233,10 +2271,5 @@ summary {
         font-weight: 700;
         background: var(--accent-tint);
         color: var(--text);
-    }
-
-    /* Запас снизу, чтобы карточки не упирались в фиксированные кнопки и плашку cookie */
-    .section--price-table {
-        padding-bottom: 140px;
     }
 }
